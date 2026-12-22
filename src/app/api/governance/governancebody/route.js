@@ -151,11 +151,14 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { auth } from "@/auth"
+import {connection} from "next/server"
 
 
-export const instant = false
+
 
 export async function POST(request) {
+    await connection()
+    
   const session = await auth()
   if (!session?.user?.organizationId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })

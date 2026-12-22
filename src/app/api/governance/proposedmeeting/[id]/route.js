@@ -2,9 +2,11 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { errorResponse, requireSession } from "@/lib/api-helpers"
 
-export const instant = false
+import { connection } from "next/server"
 
 export async function PATCH(request, { params }) {
+    await connection()
+
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)
@@ -38,6 +40,8 @@ export async function PATCH(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+    await connection()
+    
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)

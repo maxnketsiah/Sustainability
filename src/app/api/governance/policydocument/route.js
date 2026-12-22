@@ -11,10 +11,12 @@ import {
 import { uploadToCloudinary, validateFile } from "@/lib/cloudinary"
 
 
-export const instant = false
+import { connection } from "next/server"
 
 
 export async function GET(request) {
+    await connection()
+
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)
@@ -71,6 +73,9 @@ export async function GET(request) {
 
 
 export async function POST(request) {
+
+    await connection()
+    
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)

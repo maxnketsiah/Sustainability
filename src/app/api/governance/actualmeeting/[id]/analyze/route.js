@@ -132,9 +132,11 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { errorResponse, requireSession } from "@/lib/api-helpers"
 
+import { connection } from "next/server"
 
 
-export const instant = false
+
+
 
 const GEMINI_MODEL = "gemini-3.1-flash-lite"
 
@@ -150,6 +152,8 @@ function extractSummaryText(data) {
 }
 
 export async function POST(request, { params }) {
+
+    await connection()
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)

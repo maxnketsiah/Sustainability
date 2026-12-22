@@ -7,8 +7,8 @@ import {
   deleteFromCloudinary,
 } from "@/lib/cloudinary"
 
+import { connection } from "next/server"
 
-export const instant = false
 
 async function verifyAccess(id, organizationId) {
   const training = await prisma.governanceTraining.findUnique({
@@ -24,6 +24,7 @@ async function verifyAccess(id, organizationId) {
 }
 
 export async function PATCH(request, { params }) {
+  await connection()
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)
@@ -170,6 +171,8 @@ export async function PATCH(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+    await connection()
+    
   try {
     const session = await requireSession()
     if (!session) return errorResponse("Unauthorized", 401)
