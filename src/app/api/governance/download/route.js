@@ -66,7 +66,7 @@
 import { NextResponse } from "next/server"
 import { connection } from "next/server"
 import { errorResponse, requireSession } from "@/lib/api-helpers"
-import {connection} from "next/server"
+
 
 
 export async function GET(request) {
