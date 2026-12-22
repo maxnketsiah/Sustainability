@@ -6,6 +6,9 @@ import {
   verifyGovernanceBodyAccess,
 } from "@/lib/api-helpers"
 
+
+export const dynamic = "force-dynamic"
+
 export async function GET(request) {
   try {
     const session = await requireSession()

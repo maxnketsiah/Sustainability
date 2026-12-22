@@ -7,6 +7,9 @@ import {
 } from "@/lib/api-helpers"
 import { uploadToCloudinary, validateFile } from "@/lib/cloudinary"
 
+
+export const dynamic = "force-dynamic"
+
 export async function GET(request) {
   try {
     const session = await requireSession()

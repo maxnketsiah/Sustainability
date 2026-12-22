@@ -4,6 +4,9 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { errorResponse, requireSession } from "@/lib/api-helpers"
 
+
+export const dynamic = "force-dynamic"
+
 export async function POST(request) {
   try {
     const session = await requireSession()

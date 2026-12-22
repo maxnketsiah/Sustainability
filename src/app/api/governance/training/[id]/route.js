@@ -7,6 +7,9 @@ import {
   deleteFromCloudinary,
 } from "@/lib/cloudinary"
 
+
+export const dynamic = "force-dynamic"
+
 async function verifyAccess(id, organizationId) {
   const training = await prisma.governanceTraining.findUnique({
     where: { id },

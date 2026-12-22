@@ -8,6 +8,9 @@ import {
   deleteFromCloudinary,
 } from "@/lib/cloudinary"
 
+export const dynamic = "force-dynamic"
+
+
 async function verifyAccess(id, organizationId) {
   const doc = await prisma.policyDocument.findUnique({
     where: { id },

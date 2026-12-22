@@ -2,6 +2,9 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { errorResponse, requireSession } from "@/lib/api-helpers"
 
+
+export const dynamic = "force-dynamic"
+
 export async function PATCH(request, { params }) {
   try {
     const session = await requireSession()

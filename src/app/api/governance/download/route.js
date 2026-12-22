@@ -3,6 +3,8 @@
 import { NextResponse } from "next/server"
 import { errorResponse, requireSession } from "@/lib/api-helpers"
 
+export const dynamic = "force-dynamic"
+
 export async function GET(request) {
   try {
     const session = await requireSession()

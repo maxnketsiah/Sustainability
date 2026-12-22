@@ -49,6 +49,9 @@ import {
   deleteFromCloudinary,
 } from "@/lib/cloudinary"
 
+
+export const dynamic = "force-dynamic"
+
 async function verifyMeetingAccess(id, organizationId) {
   const meeting = await prisma.actualMeeting.findUnique({
     where: { id },

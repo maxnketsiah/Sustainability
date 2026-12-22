@@ -6,6 +6,9 @@ import {
   verifyGovernanceBodyAccess,
 } from "@/lib/api-helpers"
 
+
+export const dynamic = "force-dynamic"
+
 // PATCH — update a member
 export async function PATCH(request, { params }) {
   try {
