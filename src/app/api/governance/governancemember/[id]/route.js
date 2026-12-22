@@ -7,7 +7,7 @@ import {
 } from "@/lib/api-helpers"
 
 
-export const dynamic = "force-dynamic"
+export const instant = false
 
 // PATCH — update a member
 export async function PATCH(request, { params }) {

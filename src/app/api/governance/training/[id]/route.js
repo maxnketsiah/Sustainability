@@ -8,7 +8,7 @@ import {
 } from "@/lib/cloudinary"
 
 
-export const dynamic = "force-dynamic"
+export const instant = false
 
 async function verifyAccess(id, organizationId) {
   const training = await prisma.governanceTraining.findUnique({

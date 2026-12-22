@@ -8,7 +8,7 @@ import {
   deleteFromCloudinary,
 } from "@/lib/cloudinary"
 
-export const dynamic = "force-dynamic"
+export const instant = false
 
 
 async function verifyAccess(id, organizationId) {

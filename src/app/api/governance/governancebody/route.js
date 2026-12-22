@@ -153,7 +153,7 @@ import { prisma } from "@/lib/prisma"
 import { auth } from "@/auth"
 
 
-export const dynamic = "force-dynamic"
+export const instant = false
 
 export async function POST(request) {
   const session = await auth()

@@ -134,7 +134,7 @@ import { errorResponse, requireSession } from "@/lib/api-helpers"
 
 
 
-export const dynamic = "force-dynamic"
+export const instant = false
 
 const GEMINI_MODEL = "gemini-3.1-flash-lite"
 

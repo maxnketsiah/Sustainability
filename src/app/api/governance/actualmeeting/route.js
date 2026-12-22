@@ -184,7 +184,7 @@ import {
 import { uploadToCloudinary, validateFile } from "@/lib/cloudinary"
 
 
-export const dynamic = "force-dynamic"
+export const instant = false
 
 export async function GET(request) {
   try {
