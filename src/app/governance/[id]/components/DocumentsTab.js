@@ -138,7 +138,7 @@ export default function DocumentsTab({ governanceBodyId }) {
         <div className={styles.emptyState}>
           <p className={styles.emptyTitle}>No policy documents</p>
           <p className={styles.emptyText}>
-            Add sustainability-related policies to this governance body.
+            Add sustainability-related policies to this governance body
           </p>
         </div>
       )}
