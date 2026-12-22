@@ -25,7 +25,7 @@ export default function OrgSwitcher() {
       body: JSON.stringify({ organizationId: nextId }),
     })
 
-    // Update the session JWT so all subsequent requests use the new org
+    // Update the session JWT so all subsequent requests use the new org.
     await update({ currentOrganizationId: nextId })
 
     router.refresh()
