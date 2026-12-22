@@ -55,25 +55,50 @@
 
 
 
-import { auth } from "@/auth"
+// import { auth } from "@/auth"
 
-export default auth((req) => {
-  const isLoggedIn = !!req.auth
-  const path = req.nextUrl.pathname
+// export default auth((req) => {
+//   const isLoggedIn = !!req.auth
+//   const path = req.nextUrl.pathname
 
-  // Public routes — middleware shouldn't even run on these, but guard anyway
-  const publicPaths = ["/", "/login", "/register", "/invite"]
-  if (publicPaths.some((p) => path === p || path.startsWith(p + "/"))) {
-    return
-  }
+//   // Public routes — middleware shouldn't even run on these, but guard anyway
+//   const publicPaths = ["/", "/login", "/register", "/invite"]
+//   if (publicPaths.some((p) => path === p || path.startsWith(p + "/"))) {
+//     return
+//   }
 
-  // Protected route + not logged in → redirect to login
-  if (!isLoggedIn) {
-    const loginUrl = new URL("/login", req.url)
-    loginUrl.searchParams.set("callbackUrl", path)
-    return Response.redirect(loginUrl)
-  }
-})
+//   // Protected route + not logged in → redirect to login
+//   if (!isLoggedIn) {
+//     const loginUrl = new URL("/login", req.url)
+//     loginUrl.searchParams.set("callbackUrl", path)
+//     return Response.redirect(loginUrl)
+//   }
+// })
+
+// export const config = {
+//   matcher: [
+//     "/governance/:path*",
+//     "/disclosures/:path*",
+//     "/reports/:path*",
+//     "/settings/:path*",
+//     // add new protected route prefixes here
+//   ],
+// }
+
+
+
+
+
+
+
+
+
+
+
+import NextAuth from "next-auth"
+import { authConfig } from "@/auth.config"
+
+export const { auth: middleware } = NextAuth(authConfig)
 
 export const config = {
   matcher: [
@@ -81,6 +106,5 @@ export const config = {
     "/disclosures/:path*",
     "/reports/:path*",
     "/settings/:path*",
-    // add new protected route prefixes here
   ],
 }
