@@ -126,13 +126,43 @@
 
 
 
+// import { redirect } from "next/navigation"
+// import { connection } from "next/server"
+// import { auth } from "@/auth"
+
+// export default async function Home() {
+//   await connection()
+//   const session = await auth()
+//   if (session) redirect("/governance")
+//   redirect("/register")
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+// src/app/page.js
+import { Suspense } from "react"
 import { redirect } from "next/navigation"
-import { connection } from "next/server"
 import { auth } from "@/auth"
 
-export default async function Home() {
-  await connection()
+async function AuthRedirect() {
   const session = await auth()
   if (session) redirect("/governance")
   redirect("/register")
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div style={{ padding: 40, textAlign: "center" }}>Loading…</div>}>
+      <AuthRedirect />
+    </Suspense>
+  )
 }
