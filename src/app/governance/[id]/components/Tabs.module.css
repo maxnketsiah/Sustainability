@@ -1,0 +1,38 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabList {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border-strong);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  font-family: var(--font-bold);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--c-forest);
+}
+
+.tabActive {
+  color: var(--c-forest);
+  border-bottom-color: var(--c-forest);
+}
+
+.tabPanel {
+  min-height: 200px;
+}

@@ -1,0 +1,24 @@
+.emptyState {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-family: var(--font-bold);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+
+.emptyText {
+  font-family: var(--font-regular);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 auto;
+  max-width: 420px;
+  line-height: 1.6;
+}
