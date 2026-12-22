@@ -95,10 +95,33 @@
 
 
 
-import NextAuth from "next-auth"
-import { authConfig } from "@/auth.config"
+import { NextResponse } from "next/server"
+import { getToken } from "next-auth/jwt"
 
-export const { auth: middleware } = NextAuth(authConfig)
+export async function middleware(request) {
+  const token = await getToken({
+    req: request,
+    secret: process.env.AUTH_SECRET,
+  })
+
+  const isLoggedIn = !!token
+  const path = request.nextUrl.pathname
+
+  // Public routes — middleware shouldn't even run on these, but guard anyway
+  const publicPaths = ["/", "/login", "/register", "/invite"]
+  if (publicPaths.some((p) => path === p || path.startsWith(p + "/"))) {
+    return NextResponse.next()
+  }
+
+  // Protected route + not logged in → redirect to login
+  if (!isLoggedIn) {
+    const loginUrl = new URL("/login", request.url)
+    loginUrl.searchParams.set("callbackUrl", path)
+    return NextResponse.redirect(loginUrl)
+  }
+
+  return NextResponse.next()
+}
 
 export const config = {
   matcher: [
